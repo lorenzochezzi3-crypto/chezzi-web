@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<!--
+CHEZZI · /red · Red Chezzi (arquitectos asociados) · EN ARMADO
+· No está linkeada desde /creditos ni /tuproyecto (landings de pauta). Solo desde el pie de la home.
+· Formulario: abre WhatsApp con los datos ya escritos (no depende del hosting).
+  No usa el Apps Script ni la planilla de leads.
+· Sin píxel de Meta. Solo Google Analytics.
+-->
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Red Chezzi · Arquitectos asociados | Chezzi Construcciones</title>
+<meta name="description" content="Estamos armando la Red Chezzi: arquitectos de otras ciudades que trabajan con el criterio de Chezzi Construcciones. Todavía no está abierta. Dejanos tus datos.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://chezzi.com.ar/red/">
+<meta property="og:title" content="Red Chezzi · Arquitectos asociados">
+<meta property="og:description" content="Estamos armando una red de arquitectos asociados. Si te interesa, dejanos tus datos.">
+<meta property="og:image" content="https://chezzi.com.ar/og-image.jpg">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png">
+<script>
+  (function(){
+    var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-FW5MT0N9K8';
+    document.head.appendChild(g);
+    window.dataLayer=window.dataLayer||[];window.gtag=function(){window.dataLayer.push(arguments)};
+    gtag('js',new Date());gtag('config','G-FW5MT0N9K8');
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,200..500&family=Newsreader:ital,opsz,wght@1,6..72,200..400&family=Work+Sans:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0c0c0c; --bg-deep:#080808; --bg-soft:#0e0e0e;
+  --line:#1e1e1e; --line-soft:#171717;
+  --ink:#f2ede6; --txt:#b3b3b3; --mid:#a3a3a3; --faint:#7d7d7d;
+  --green:#78be00; --coral:#ff6b5a;
+  --display:'Fraunces',Georgia,serif; --italic:'Newsreader',Georgia,serif;
+  --sans:'Work Sans',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+html,body{overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:0 56px}
+section{padding:130px 0}
+.hair{border-top:1px solid var(--line)}
+em,i{font-family:var(--italic);font-style:italic;font-weight:300;color:var(--green)}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--green);margin-bottom:26px}
+h1{font-family:var(--display);font-weight:300;font-size:clamp(38px,5.2vw,62px);line-height:1.06;letter-spacing:-.03em;max-width:18ch}
+h1 em{display:block;margin-top:.08em}
+h2{font-family:var(--display);font-weight:300;font-size:clamp(30px,4vw,50px);line-height:1.08;letter-spacing:-.022em;max-width:20ch}
+p{color:var(--txt);font-size:17px;line-height:1.75;max-width:60ch}
+.lede{font-size:20px;line-height:32px;margin-top:28px}
+
+.topbar{position:fixed;top:0;left:0;right:0;z-index:60;padding:24px 0;background:#060606}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px}
+a.logo{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none}
+a.logo:hover .logo-s{color:var(--green)}
+.mark{width:24px;height:auto;flex:0 0 auto;display:block}
+.logo-t{font-family:var(--mono);font-size:14px;font-weight:500;letter-spacing:.26em;line-height:1}
+.logo-s{font-family:var(--mono);font-size:8.5px;letter-spacing:.2em;color:var(--faint);margin-top:6px;display:block}
+.tag{font-family:var(--mono);font-size:8.5px;letter-spacing:.18em;color:var(--green);margin-left:10px;vertical-align:1px;white-space:nowrap}
+
+.pill{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:12.5px;font-weight:500;
+  letter-spacing:.12em;text-transform:uppercase;padding:13px 22px;border:1px solid var(--line);
+  border-radius:999px;color:var(--ink);text-decoration:none;background:none;cursor:pointer;transition:.2s}
+.pill:hover{border-color:var(--green);color:var(--green)}
+.pill-g{background:var(--green);border-color:var(--green);color:#0c0c0c}
+.pill-g:hover{background:#89d400;border-color:#89d400;color:#0c0c0c}
+.pill-g:disabled{opacity:.55;cursor:default}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--green);flex:0 0 auto}
+.pill-g .dot{background:#0c0c0c}
+
+/* hero: sin foto, humo verde suave */
+header{position:relative;overflow:hidden}
+header:before{content:"";position:absolute;right:-12%;top:10%;width:70vw;height:70vw;max-width:900px;max-height:900px;
+  background:radial-gradient(closest-side,rgba(120,190,0,.13),rgba(120,190,0,0));pointer-events:none}
+.hero-in{position:relative;padding-top:210px;padding-bottom:130px}
+.status{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mid);
+  border:1px solid rgba(255,255,255,.13);border-radius:999px;padding:8px 15px;margin-bottom:34px}
+.status .dot{animation:lat 2.2s ease-in-out infinite}
+@keyframes lat{50%{opacity:.25}}
+.hero-cta{margin-top:42px;display:flex;gap:14px;flex-wrap:wrap}
+.micro{font-family:var(--mono);font-size:11px;letter-spacing:.13em;color:var(--faint);margin-top:18px;text-transform:uppercase}
+
+.steps{margin-top:64px;padding:10px 40px;border:1px solid var(--line);border-radius:14px;background:var(--bg-soft);box-shadow:0 30px 80px -40px rgba(120,190,0,.28)}
+.row{display:grid;grid-template-columns:96px 1fr 1.5fr;gap:34px;align-items:start;padding:32px 0;border-bottom:1px solid var(--line-soft)}
+.row:last-child{border-bottom:none}
+.row .n{font-family:var(--display);font-weight:200;font-size:42px;line-height:1;color:#6e6e66}
+.row h3{font-family:var(--italic);font-style:italic;font-weight:300;font-size:22px;line-height:1.3;color:var(--green)}
+.row p{font-size:16px;color:var(--mid);max-width:52ch}
+.note{margin-top:44px;padding:28px 32px;background:var(--bg-soft);border:1px solid var(--line);border-radius:14px}
+.note strong{display:block;font-family:var(--italic);font-style:italic;font-weight:300;font-size:22px;line-height:1.35;color:var(--green);margin-bottom:6px}
+.note p{color:var(--mid);max-width:70ch;font-size:16px}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 72px;margin-top:56px}
+.item{padding:28px 0;border-bottom:1px solid var(--line-soft)}
+.item b{display:block;font-family:var(--italic);font-style:italic;font-weight:300;font-size:21px;color:var(--green);margin-bottom:8px}
+.item span{font-size:15.5px;color:var(--mid);line-height:1.65}
+.item small{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin-left:8px;font-style:normal}
+
+#sumate{background:var(--bg-deep)}
+.fbox{margin-top:48px;max-width:680px;padding:14px 40px 40px;border:1px solid var(--line);border-radius:14px;background:var(--bg-soft);box-shadow:0 30px 80px -40px rgba(120,190,0,.28)}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);margin:28px 0 8px}
+label span{color:#5f5f5f;letter-spacing:.1em}
+input,textarea{width:100%;background:transparent;border:none;border-bottom:1px solid var(--line);border-radius:0;color:var(--ink);padding:10px 2px;font-family:var(--sans);font-size:17px;font-weight:300}
+textarea{resize:vertical;min-height:84px}
+input::placeholder,textarea::placeholder{color:#555}
+input:focus,textarea:focus{outline:none;border-bottom-color:rgba(255,255,255,.4)}
+.hp{position:absolute;left:-9999px}
+.send{margin-top:36px}
+.err{color:var(--coral);font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;margin-top:16px;display:none}
+.ok{display:none;padding:26px 0 4px}
+.okmsg{font-family:var(--display);font-weight:300;font-size:32px;line-height:1.2;letter-spacing:-.02em}
+.legal{font-size:13.5px;color:var(--faint);margin-top:26px;max-width:70ch;line-height:1.6}
+.legal a{color:var(--mid)}
+
+footer{padding:70px 0 90px;border-top:1px solid var(--line)}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;padding-bottom:44px;border-bottom:1px solid var(--line-soft);margin-bottom:36px}
+.foot-h{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--green);margin-bottom:14px}
+.foot-grid a:not(.logo),.foot-grid .l{display:block;font-size:14.5px;color:var(--txt);line-height:1.6;padding:5px 0;text-decoration:none;transition:color .2s}
+.foot-grid a:not(.logo):hover{color:var(--green)}
+.foot-big{font-family:var(--display);font-weight:300;font-size:clamp(28px,3.4vw,40px);line-height:1.15;letter-spacing:-.02em;color:var(--ink);margin-top:22px;max-width:16ch}
+.foot-line{font-family:var(--sans);font-size:13px;color:var(--faint);max-width:80ch;line-height:1.6}
+
+.rv{opacity:0;transform:translate3d(0,22px,0);transition:opacity .8s cubic-bezier(.2,.65,.3,1),transform .8s cubic-bezier(.2,.65,.3,1)}
+.rv.rv-in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.status .dot{animation:none}}
+
+@media(max-width:900px){
+  .wrap{padding:0 24px}
+  section{padding:84px 0}
+  .hero-in{padding-top:150px;padding-bottom:84px}
+  header:before{right:-40%;top:20%;width:120vw;height:120vw}
+  .lede{font-size:18px;line-height:29px}
+  .steps{padding:4px 20px}
+  .row{grid-template-columns:54px 1fr;gap:8px 18px;padding:26px 0}
+  .row .n{grid-row:span 2;font-size:34px}
+  .row p{grid-column:2/3}
+  .grid2{grid-template-columns:1fr}
+  .fbox{padding:6px 20px 30px}
+  .f2{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){.foot-grid{grid-template-columns:1fr}}
+@media(max-width:420px){.topbar .pill{padding:9px 12px;font-size:10px;letter-spacing:.06em}.topbar .pill .dot{display:none}.tag{display:none}}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="wrap">
+  <a class="logo" href="/" aria-label="Volver al sitio principal de Chezzi">
+    <img class="mark" src="/logo-emblema-sm.webp" alt="Chezzi" width="24" height="32">
+    <div><span class="logo-t">CHEZZI<span class="tag">· RED</span></span>
+    <span class="logo-s">← VOLVER AL SITIO PRINCIPAL</span></div>
+  </a>
+  <a class="pill" href="#sumate"><span class="dot"></span>Sumate</a>
+</div></div>
+
+<header>
+  <div class="wrap hero-in">
+    <div class="status"><span class="dot"></span>Red Chezzi · En armado</div>
+    <h1>Arquitectos en otras ciudades. <em>Un mismo criterio de obra.</em></h1>
+    <p class="lede">Estamos armando una red de arquitectos asociados para llevar la forma de trabajar de Chezzi a otras ciudades. <em>Todavía no está abierta:</em> si te interesa, dejanos tus datos y te escribimos cuando arranque.</p>
+    <div class="hero-cta">
+      <a class="pill pill-g" href="#sumate"><span class="dot"></span>Quiero sumarme</a>
+      <a class="pill" href="#como">Cómo funcionaría</a>
+    </div>
+    <p class="micro">Sin compromiso · Te contactamos cuando salga</p>
+  </div>
+</header>
+
+<section id="como" class="hair">
+  <div class="wrap">
+    <div class="eyebrow rv">Cómo funcionaría</div>
+    <h2 class="rv">Chezzi lidera y responde. <em>Vos estás cerca de la obra.</em></h2>
+    <div class="steps rv">
+      <div class="row"><div class="n">01</div><h3>El Arquitecto Marcelo Chezzi lidera cada proyecto</h3><p>Define el proyecto y el criterio de cada obra, con 30 años de trayectoria.</p></div>
+      <div class="row"><div class="n">02</div><h3>Chezzi Construcciones firma y responde</h3><p>Firma el contrato con el cliente, cobra, dirige y asume el riesgo principal de la obra.</p></div>
+      <div class="row"><div class="n">03</div><h3>Vos trabajás como asociado</h3><p>De forma independiente, con tu matrícula, y respondés por tu parte del trabajo.</p></div>
+      <div class="row"><div class="n">04</div><h3>Los clientes salen de nuestras campañas</h3><p>No tenés ninguna obligación de traer trabajos ni clientes.</p></div>
+    </div>
+    <div class="note rv">
+      <strong>Condiciones a definir juntos.</strong>
+      <p>Cómo se arma cada obra y los honorarios se charlan con Marcelo, caso por caso, cuando la red salga al aire.</p>
+    </div>
+  </div>
+</section>
+
+<section id="buscamos" class="hair">
+  <div class="wrap">
+    <div class="eyebrow rv">Qué buscamos</div>
+    <h2 class="rv">Alguien que pueda <em>estar en la obra.</em></h2>
+    <div class="grid2 rv">
+      <div class="item"><b>Presencia en tu ciudad</b><span>Poder ir a la obra seguido y estar cuando hace falta.</span></div>
+      <div class="item"><b>Manejo de obra</b><span>Coordinar la mano de obra y los materiales en el lugar.</span></div>
+      <div class="item"><b>Matrícula al día</b><span>En el colegio de arquitectos de tu provincia.</span></div>
+      <div class="item"><b>Renders y BIM <small>Suman</small></b><span>Si dibujás en 3D, hacés renders o trabajás en BIM, mejor.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="sumate" class="hair">
+  <div class="wrap">
+    <div class="eyebrow rv">Sumate a la Red</div>
+    <h2 class="rv">Dejanos tus datos. <em>Te escribimos cuando arranque.</em></h2>
+    <div class="fbox rv">
+      <form id="redForm">
+        <p class="hp"><label>No completar <input name="empresa" tabindex="-1" autocomplete="off"></label></p>
+        <div class="f2">
+          <div><label for="f-nombre">Nombre y apellido</label><input id="f-nombre" name="nombre" required autocomplete="name"></div>
+          <div><label for="f-ciudad">Ciudad y provincia</label><input id="f-ciudad" name="ciudad" required placeholder="Ej.: Córdoba, Córdoba"></div>
+          <div><label for="f-mat">Matrícula <span>· N.º y colegio</span></label><input id="f-mat" name="matricula" placeholder="Ej.: 1234 · Colegio de Córdoba"></div>
+          <div><label for="f-port">Portfolio o Instagram <span>· link</span></label><input id="f-port" name="portfolio" placeholder="Link o @usuario"></div>
+          <div><label for="f-wa">WhatsApp</label><input id="f-wa" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ej.: 351 555-1234"></div>
+          <div><label for="f-mail">Mail</label><input id="f-mail" name="mail" type="email" autocomplete="email"></div>
+        </div>
+        <label for="f-hace">Contanos qué hacés <span>· opcional</span></label>
+        <textarea id="f-hace" name="mensaje" placeholder="Dirección de obra, proyecto, renders, BIM…"></textarea>
+        <p class="err" id="err">Completá nombre, ciudad y un WhatsApp o mail para que podamos escribirte.</p>
+        <div class="send"><button class="pill pill-g" type="submit" id="btn"><span class="dot"></span>Enviar por WhatsApp</button></div>
+      </form>
+    </div>
+    <p class="legal rv">La red está en armado: esto no es una oferta de trabajo. Usamos tus datos solo para contactarte por la Red Chezzi. ¿Dudas? <a href="mailto:estudio@chezzi.com.ar">estudio@chezzi.com.ar</a></p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="/" class="logo" aria-label="Sitio principal de Chezzi">
+          <img class="mark" src="/logo-emblema-sm.webp" alt="" width="24" height="32" loading="lazy">
+          <div><span class="logo-t">CHEZZI</span><span class="logo-s">ARQUITECTURA Y CONSTRUCCIONES</span></div>
+        </a>
+        <p class="foot-big">Arquitectura que <em>perdura.</em></p>
+      </div>
+      <div>
+        <p class="foot-h">Estudio</p>
+        <p class="l">Arq. Eduardo Marcelo Chezzi</p>
+        <p class="l">La Rioja 630, Concordia, Entre Ríos</p>
+        <a href="mailto:estudio@chezzi.com.ar">estudio@chezzi.com.ar</a>
+      </div>
+      <div>
+        <p class="foot-h">Seguinos</p>
+        <a href="https://www.instagram.com/chezziconstrucciones/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://www.facebook.com/p/Chezzi-Arquitecto-y-Construcciones-61595722736555/" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a href="/">Sitio principal</a>
+      </div>
+    </div>
+    <p class="foot-line">Chezzi Construcciones · La Rioja 630, Concordia, Entre Ríos. © <span id="yr">2026</span> Arq. Eduardo M. Chezzi.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  document.getElementById('yr').textContent=new Date().getFullYear();
+  // aparición suave al bajar
+  var els=[].slice.call(document.querySelectorAll('.rv'));
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('rv-in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+    els.forEach(function(el){if(el.getBoundingClientRect().top<innerHeight)el.classList.add('rv-in');else io.observe(el)});
+  } else els.forEach(function(el){el.classList.add('rv-in')});
+
+  var f=document.getElementById('redForm'),err=document.getElementById('err');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var v=function(n){return (f.elements[n].value||'').trim()};
+    if(!v('nombre')||!v('ciudad')||(!v('whatsapp')&&!v('mail'))){err.style.display='block';return}
+    if(v('empresa'))return;
+    err.style.display='none';
+    var t='Hola, quiero sumarme a la Red Chezzi.';
+    [['nombre','Nombre'],['ciudad','Ciudad'],['matricula','Matrícula'],['portfolio','Portfolio'],['whatsapp','WhatsApp'],['mail','Mail'],['mensaje','Qué hago']].forEach(function(c){if(v(c[0]))t+='\n'+c[1]+': '+v(c[0])});
+    if(window.gtag)gtag('event','red_postulacion');
+    window.location.href='https://wa.me/5493454956512?text='+encodeURIComponent(t);
+  });
+})();
+</script>
+</body>
+</html>

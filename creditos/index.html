@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<!--
+=====================================================================
+CHEZZI · /creditos  ·  versión nueva
+=====================================================================
+
+QUÉ CAMBIA RESPECTO DE LA ANTERIOR
+· Una sola página sirve para los tres dolores. El parámetro ?d= ahora
+  cambia toda la página, no solo el título:
+      /creditos/          → D2 · qué te podemos construir con el crédito del banco  (anuncios G1 y G2)
+      /creditos/?d=d3     → D3 · la obra a medio hacer          (anuncios G3)
+      /creditos/?d=d4     → D4 · el plano dice una cosa         (anuncios G4)
+  Los textos de cada dolor están en el objeto C, al principio del <script>.
+· Hay un bloque "¿es para vos?" con las dos columnas de sí y no.
+· El aviso de honorarios está en la página, antes del formulario,
+  no adentro del formulario.
+· El formulario es parte de la página, no una ventana que la tapa.
+· Medida del terreno y presupuesto del crédito: opcionales (no se exigen para escribir).
+
+QUÉ NO HAY QUE TOCAR
+· SHEET_URL: es el mismo Apps Script de siempre. Las filas caen en
+  LEADS CHEZZI con las mismas 23 columnas y el mismo formato.
+· Los nombres de los eventos del píxel (Formulario_abierto,
+  Formulario_inicio, Formulario_paso, Lead, Lead_no_calificado) y el
+  event_id, para que no se corte la comparación con lo anterior.
+· Si esta página se sirve donde el píxel ya está instalado por otro
+  lado, borrar el bloque del píxel marcado en el script para no
+  contar dos veces.
+
+IMÁGENES
+· Son las mismas que ya están en el servidor, llamadas por ruta absoluta
+  a chezzi.com.ar: logo-emblema-sm.webp, hero-modelo.webp, la carpeta
+  /proyecto-modelo/ y la carpeta /proyectos/. No hay que subir nada.
+  Si el sitio se sirve desde el mismo dominio se pueden pasar a rutas
+  relativas (/hero-modelo.webp) sin tocar nada más.
+
+QUÉ FALTA CARGAR  → buscar  SLOT TESTIMONIOS
+· Los testimonios en obra, cuando estén grabados. Es lo único.
+
+=====================================================================
+-->
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Construí tu casa con el crédito de tu banco | Chezzi Construcciones</title>
+<meta name="description" content="El crédito lo da tu banco. Antes de pedirlo, vemos qué podemos construir juntos: proyecto, planos que pide el banco, costo estimado y obra. Concordia y toda Entre Ríos.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://chezzi.com.ar/creditos/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Proyecto y planos para construir tu casa con crédito del banco", "serviceType": "Proyecto, planos y construcción de vivienda", "description": "El crédito lo da el banco. Chezzi hace el proyecto, los planos que pide el banco, el costo estimado y la obra. Para quien tiene terreno propio en Concordia y toda Entre Ríos.", "url": "https://chezzi.com.ar/creditos/", "areaServed": {"@type": "State", "name": "Entre Ríos"}, "provider": {"@type": "GeneralContractor", "@id": "https://chezzi.com.ar/#empresa", "name": "Chezzi Construcciones", "url": "https://chezzi.com.ar/", "telephone": "+5493454956512", "address": {"@type": "PostalAddress", "streetAddress": "La Rioja 630", "addressLocality": "Concordia", "addressRegion": "Entre Ríos", "addressCountry": "AR"}}}</script>
+<link rel="preload" as="image" href="/hero-modelo-m.webp" media="(max-width: 900px)" fetchpriority="high">
+<link rel="preload" as="image" href="https://chezzi.com.ar/hero-modelo.webp" media="(min-width: 901px)" fetchpriority="high">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png">
+<script>
+  // Google Analytics (mismo medidor que la web principal; agregado por Chezzi, no cambia nada visible)
+  (function(){
+    var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-FW5MT0N9K8';
+    document.head.appendChild(g);
+    window.dataLayer=window.dataLayer||[];window.gtag=function(){window.dataLayer.push(arguments)};
+    gtag('js',new Date());gtag('config','G-FW5MT0N9K8');
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,200..500&family=Newsreader:ital,opsz,wght@1,6..72,200..400&family=Work+Sans:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0c0c0c; --bg-deep:#080808; --bg-soft:#0e0e0e;
+  --line:#1e1e1e; --line-soft:#171717;
+  --ink:#f2ede6; --txt:#b3b3b3; --mid:#a3a3a3; --dim:#8f8f8f; --faint:#7d7d7d;
+  --green:#78be00; --coral:#ff6b5a;
+  --display:'Fraunces',Georgia,serif; --italic:'Newsreader',Georgia,serif;
+  --sans:'Work Sans',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:0 56px}
+section{padding:140px 0}
+.hair{border-top:1px solid var(--line)}
+em,i{font-family:var(--italic);font-style:italic;font-weight:300;color:var(--green)}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--green);margin-bottom:26px}
+h1{font-family:var(--display);font-weight:300;font-size:clamp(38px,5.4vw,64px);line-height:1.06;letter-spacing:-.03em}
+h1 em{display:block;margin-top:.08em}
+h2{font-family:var(--display);font-weight:300;font-size:clamp(32px,4.4vw,56px);line-height:1.07;letter-spacing:-.022em;max-width:20ch}
+h3{font-family:var(--display);font-weight:300;font-size:21px;line-height:1.25}
+p{color:var(--txt);font-size:17px;line-height:1.75;max-width:60ch}
+.lede{font-size:20px;line-height:32px;margin-top:28px}
+.dimp{color:var(--mid)}
+
+.topbar{position:fixed;top:0;left:0;right:0;z-index:60;padding:24px 0;background:#060606}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.logo{display:flex;align-items:center;gap:12px}
+a.logo{color:inherit;text-decoration:none}
+a.logo:hover .logo-s{color:var(--green)}
+.mark{width:24px;height:auto;flex:0 0 auto;display:block}
+
+/* ---- imágenes ---- */
+.shot{width:100%;height:auto;display:block;border:1px solid var(--line);background:#141414}
+.ph-img{aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;text-align:center;
+  padding:18px;background:#141414;border:1px solid var(--line);color:#5a5a5a;
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;line-height:1.7}
+.hero-bg.sinfoto{background-image:
+  radial-gradient(130% 100% at 76% 44%, rgba(150,170,140,.2) 0%, rgba(12,12,12,0) 58%),
+  linear-gradient(97deg,#0c0c0c 36%,#131613 66%,#1d231c 100%)}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:52px}
+.gal .wide{grid-column:1/-1}
+.cap{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-top:12px}
+.legal{font-size:13.5px;color:var(--faint);margin-top:28px;max-width:70ch;line-height:1.6}
+.planta{margin-top:52px}
+.planta img{background:#f2ede6}
+/* imágenes enteras en pantalla: nunca más altas que la ventana */
+.gal .shot,.planta .shot{width:auto;max-width:100%;max-height:calc(100vh - 210px);max-height:calc(100svh - 210px);margin:0 auto}
+.gal>div{display:flex;flex-direction:column;align-items:center}
+.gal>div .cap{align-self:stretch}
+/* aparición suave al bajar (mismo efecto que la home) */
+.rv{opacity:0;transform:translate3d(0,22px,0);transition:opacity .8s cubic-bezier(.2,.65,.3,1),transform .8s cubic-bezier(.2,.65,.3,1)}
+.rv.rv-in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+.logo-t{font-family:var(--mono);font-size:14px;font-weight:500;letter-spacing:.26em;line-height:1}
+.logo-s{font-family:var(--mono);font-size:8.5px;letter-spacing:.2em;color:var(--faint);margin-top:6px;display:block}
+.tag{font-family:var(--mono);font-size:8.5px;letter-spacing:.18em;color:var(--green);border:1px solid rgba(120,190,0,.45);border-radius:999px;padding:3px 8px;margin-left:10px;vertical-align:3px;white-space:nowrap}
+
+.pill{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:12.5px;font-weight:500;
+  letter-spacing:.12em;text-transform:uppercase;padding:13px 22px;border:1px solid var(--line);
+  border-radius:999px;color:var(--ink);text-decoration:none;background:none;cursor:pointer;transition:.2s}
+.pill:hover{border-color:var(--green);color:var(--green)}
+.pill-g{background:var(--green);border-color:var(--green);color:#0c0c0c}
+.pill-g:hover{background:#89d400;border-color:#89d400}
+.pill-g:disabled{opacity:.55;cursor:default}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--green);flex:0 0 auto}
+.pill-g .dot{background:#0c0c0c}
+
+header{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:0;
+  background-image:linear-gradient(95deg,#0c0c0c 20%,rgba(12,12,12,.93) 32%,rgba(12,12,12,.78) 48%,rgba(12,12,12,.6) 66%,rgba(12,12,12,.44) 84%,rgba(12,12,12,.34) 100%),
+    url('https://chezzi.com.ar/hero-modelo.webp');
+  background-size:cover,cover;background-position:center,center right}
+.hero-in{position:relative;z-index:2;padding:160px 0 110px;width:100%;min-width:0;flex:1 1 auto}
+html,body{overflow-x:hidden}
+/* que el titular se lea aunque pase por encima de la parte clara de la foto */
+.hero-in h1,.hero-in .lede,.hero-in .eyebrow,.hero-in .micro{text-shadow:0 1px 2px rgba(0,0,0,.55),0 2px 22px rgba(0,0,0,.6)}
+.micro{font-family:var(--mono);font-size:11px;letter-spacing:.13em;color:var(--faint);margin-top:18px;text-transform:uppercase}
+.hero-cta{margin-top:40px;display:flex;gap:14px;flex-wrap:wrap}
+.cta-row{margin-top:56px;max-width:none}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:72px;margin-top:64px}
+.col-h{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:26px}
+.col-y .col-h{color:var(--green);border-bottom-color:rgba(120,190,0,.3)}
+.col-n .col-h{color:var(--coral);border-bottom-color:rgba(255,107,90,.26)}
+.split ul{list-style:none}
+.split li{position:relative;padding-left:28px;margin-bottom:20px;font-size:16.5px;color:var(--mid)}
+.split li:before{position:absolute;left:0;top:1px;font-family:var(--mono);font-size:13px}
+.col-y li:before{content:"—";color:var(--green)}
+.col-n li:before{content:"×";color:var(--coral)}
+.split li b{color:var(--ink);font-weight:500}
+.col-y li b{color:var(--green)}
+.note{margin-top:68px;padding:30px 34px;background:var(--bg-soft);border-left:2px solid var(--coral)}
+.note p{color:var(--txt);max-width:70ch}
+.note.g{border-left:none;box-shadow:0 30px 80px -40px rgba(120,190,0,.28)}
+
+.pullquote{font-family:var(--display);font-weight:300;font-size:clamp(26px,3.4vw,38px);line-height:1.2;letter-spacing:-.02em;max-width:22ch;margin:56px 0}
+.chips{margin-top:40px;border-top:1px solid var(--line-soft)}
+.chips span{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);padding:18px 0;border-bottom:1px solid var(--line-soft)}
+.chips span:before{content:"—  ";color:var(--coral)}
+
+.steps{margin-top:70px;padding:10px 40px;border:1px solid var(--line);border-radius:14px;background:var(--bg-soft);box-shadow:0 30px 80px -40px rgba(120,190,0,.28)}
+.steps .row:first-child{border-top:none}.steps .row:last-child{border-bottom:none}
+.steps .row p b,.note.g p{color:var(--mid)}
+.steps .row p b{color:var(--green);font-weight:500}
+.note.g{border:1px solid var(--line);border-radius:14px}
+.note.g strong{display:block;font-family:var(--italic);font-style:italic;font-weight:300;font-size:22px;line-height:1.35;color:var(--green);margin-bottom:8px}
+@media(max-width:900px){.steps{padding:4px 20px}}
+.row{display:grid;grid-template-columns:96px 1fr 1.5fr;gap:34px;align-items:start;padding:34px 0;border-bottom:1px solid var(--line-soft)}
+.row:first-child{border-top:1px solid var(--line-soft)}
+.row .n{font-family:var(--display);font-weight:200;font-size:42px;line-height:1;color:#4a4a44}
+.row h3{font-family:var(--italic);font-style:italic;font-size:22px;color:var(--green)}
+.row p{font-size:16px;color:var(--mid);max-width:52ch}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 72px;margin-top:60px}
+.item{padding:28px 0;border-bottom:1px solid var(--line-soft)}
+.item b{display:block;font-family:var(--italic);font-style:italic;font-weight:300;font-size:21px;color:var(--green);margin-bottom:8px}
+.item span{font-size:15.5px;color:var(--mid);line-height:1.65}
+
+.nums{display:flex;gap:64px;flex-wrap:wrap;margin-top:56px}
+.num b{display:block;font-family:var(--display);font-weight:200;font-size:76px;line-height:.9}
+.num b i{font-family:var(--italic);color:var(--green)}
+.num span{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);margin-top:14px;display:block}
+.ph{margin-top:60px;padding:26px 30px;border:1px dashed #2a2a2a}
+.ph p{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;color:var(--faint);text-transform:uppercase}
+
+.faq{margin-top:56px;border-top:1px solid var(--line-soft)}
+details{border-bottom:1px solid var(--line-soft)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:30px;align-items:baseline;padding:28px 0;font-family:var(--italic);font-style:italic;font-weight:300;font-size:22px;letter-spacing:-.01em;color:var(--green)}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-family:var(--mono);font-size:16px;color:var(--green);flex:0 0 auto}
+details[open] summary:after{content:"–"}
+details .a{padding:0 0 30px;max-width:62ch;color:var(--mid);font-size:16.5px}
+
+#form{background:var(--bg-deep)}
+.fbox{margin-top:56px;max-width:660px}
+/* ---- ventana del formulario: se abre desde cualquier "Contanos tu situación" ---- */
+.sheet{position:fixed;inset:0;z-index:80;display:none}
+.sheet.on{display:block}
+.sheet-bg{position:absolute;inset:0;background:rgba(0,0,0,.72);opacity:0;transition:opacity .25s}
+.sheet.show .sheet-bg{opacity:1}
+.sheet-panel{position:absolute;left:0;right:0;bottom:0;max-height:92vh;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  background:var(--bg-deep);border-top:1px solid var(--line);border-radius:18px 18px 0 0;padding:58px 24px 40px;
+  transform:translateY(100%);transition:transform .3s ease}
+.sheet.show .sheet-panel{transform:translateY(0)}
+.sheet .fbox{margin-top:0;max-width:none}
+.sheet-x{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);
+  background:none;color:var(--mid);font-size:20px;line-height:1;cursor:pointer}
+.sheet-x:hover{color:var(--green);border-color:var(--green)}
+body.lock{overflow:hidden}
+@media(min-width:901px){
+  .sheet-panel{left:50%;right:auto;bottom:auto;top:50%;width:min(680px,92vw);max-height:88vh;border:1px solid var(--line);
+    border-radius:14px;padding:60px 52px 46px;transform:translate(-50%,-46%);opacity:0;transition:transform .25s,opacity .25s}
+  .sheet.show .sheet-panel{transform:translate(-50%,-50%);opacity:1}
+}
+.stepno{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--green);margin-bottom:18px}
+.q{font-family:var(--display);font-weight:300;font-size:30px;letter-spacing:-.02em;margin-bottom:30px}
+.opts{border-top:1px solid var(--line)}
+.opt{display:flex;align-items:baseline;width:100%;text-align:left;background:none;border:none;border-bottom:1px solid var(--line);
+  padding:22px 4px;color:var(--mid);font-family:var(--sans);font-size:17px;cursor:pointer;transition:.15s}
+.opt:before{content:"—";color:var(--green);margin-right:14px}
+.opt:hover,.opt.sel{color:var(--green);padding-left:14px}
+.opt-note{margin-top:18px;font-size:15px;color:var(--mid);max-width:52ch}
+.opt-note:before{content:"Importante · ";font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--green)}
+label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);margin:30px 0 10px}
+input,textarea{width:100%;background:transparent;border:none;border-bottom:1px solid var(--line);color:var(--ink);padding:12px 2px;font-family:var(--sans);font-size:18px;font-weight:300}
+input::placeholder,textarea::placeholder{color:#555}
+input:focus,textarea:focus{outline:none;border-bottom-color:var(--green)}
+.step{display:none}.step.on{display:block}
+.back{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);background:none;border:none;cursor:pointer;margin-top:26px;padding:0}
+.back:hover{color:var(--green)}
+.okmsg{font-family:var(--display);font-weight:300;font-size:34px;letter-spacing:-.02em}
+.okmsg i{font-family:var(--italic);color:var(--green)}
+.err{color:var(--coral);font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;margin-top:16px;display:none}
+
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:55;background:rgba(6,6,6,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:15px 0;transform:translateY(110%);transition:transform .3s}
+.sticky.on{transform:translateY(0)}
+.sticky .wrap{display:flex;justify-content:space-between;align-items:center;gap:22px}
+.sticky p{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin:0}
+
+footer{padding:70px 0 110px;border-top:1px solid var(--line)}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;padding-bottom:48px;border-bottom:1px solid var(--line-soft);margin-bottom:40px}
+.foot-grid .logo{display:flex}
+.foot-h{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--green);margin-bottom:14px}
+.foot-grid a:not(.logo),.foot-grid .l{display:block;font-size:14.5px;color:var(--mid);line-height:1.6;padding:5px 0;text-decoration:none;transition:color .2s}
+.foot-grid a:not(.logo):hover{color:var(--green)}
+.foot-big{font-family:var(--display);font-weight:300;font-size:clamp(28px,3.4vw,40px);line-height:1.15;letter-spacing:-.02em;color:var(--ink);margin-top:22px;max-width:16ch}
+.foot-line{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);max-width:none}
+.foot-line+.foot-line{margin-top:14px;text-transform:none;letter-spacing:.02em;font-family:var(--sans);font-size:13px;max-width:80ch;line-height:1.6}
+.foot-credits{margin-top:28px;display:flex;flex-direction:column;gap:2px}
+.foot-credits p{display:flex;flex-wrap:wrap;align-items:center;column-gap:14px;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--faint);max-width:none}
+.foot-credits span{text-transform:uppercase;letter-spacing:.14em}
+.foot-credits a{display:inline-flex;align-items:center;min-height:32px;color:var(--green);text-decoration:none;transition:color .2s}
+.foot-credits a:hover{color:var(--ink)}
+.foot-credits span.c{display:inline-flex;align-items:center;min-height:32px;text-transform:none;letter-spacing:.08em;color:var(--mid)}
+@media(max-width:900px){.foot-grid{grid-template-columns:1fr 1fr}}
+/* celu: «¿Es para vos?» en una sola línea, sin apretar el logo */
+@media(max-width:480px){.topbar .wrap{gap:10px}.topbar .logo-t{letter-spacing:.2em}.topbar .tag{margin-left:6px}
+  .topbar .pill{white-space:nowrap;flex:none;padding:9px 11px;font-size:10px;letter-spacing:.05em}.topbar .pill .dot{display:none}}
+@media(max-width:374px){.topbar .tag{display:none}}
+@media(max-width:560px){.foot-grid{grid-template-columns:1fr}}
+
+@media(max-width:900px){
+  .wrap{padding:0 24px}
+  section{padding:86px 0}
+  .split,.grid2{grid-template-columns:1fr;gap:48px}
+  .grid2{gap:0}
+  .row{grid-template-columns:54px 1fr;gap:10px 20px}
+  .row .n{grid-row:span 2}
+  .row p{grid-column:2/3}
+  .nums{gap:44px}.num b{font-size:58px}
+  /* celu: render arriba como bloque y el texto debajo sobre negro (sin hueco negro ni texto sobre el render) */
+  header{display:block;min-height:0}
+  .hero-bg{position:relative;inset:auto;height:66vw;min-height:230px;max-height:420px;margin-top:74px;
+    background-image:linear-gradient(to bottom,rgba(12,12,12,.25) 0%,rgba(12,12,12,0) 30%,rgba(12,12,12,0) 62%,#0c0c0c 100%),url('/hero-modelo-m.webp');
+    background-position:center,62% center}
+  .hero-in{padding:26px 24px 70px}
+  .hero-in .eyebrow{display:none}
+  .sticky p{display:none}.sticky .wrap{justify-content:center}
+  .note{padding:24px 22px}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="wrap">
+  <a class="logo" href="https://chezzi.com.ar/" data-home aria-label="Volver al sitio principal de Chezzi">
+    <img class="mark" src="https://chezzi.com.ar/logo-emblema-sm.webp" alt="Chezzi">
+    <div><span class="logo-t">CHEZZI<span class="tag">CON CRÉDITO</span></span>
+    <span class="logo-s">← VOLVER AL SITIO PRINCIPAL</span></div>
+  </a>
+  <a class="pill" href="#es-para-vos"><span class="dot"></span>¿Es para vos?</a>
+</div></div>
+
+<header>
+  <div class="hero-bg"></div>
+  <div class="wrap hero-in">
+    <div class="eyebrow">Concordia · Toda Entre Ríos</div>
+    <h1><span id="h1a">El banco te dice cuánto te presta.</span><em id="h1b">Nosotros, qué te podemos construir.</em></h1>
+    <p class="lede" id="heroLede">Si tenés terreno y vas a pedir un crédito, esa es la pregunta que hay que responder antes de firmar nada. <em>Antes del crédito, vemos qué podemos construir juntos.</em></p>
+    <div class="hero-cta">
+      <a class="pill pill-g" href="#form"><span class="dot"></span>Contanos tu situación</a>
+    </div>
+    <p class="micro">3 preguntas · El proyecto empieza con una reunión</p>
+  </div>
+</header>
+
+<section id="es-para-vos" class="hair">
+  <div class="wrap">
+    <div class="eyebrow">Antes de seguir leyendo</div>
+    <h2>Esto no es para cualquiera que <em>quiera construir.</em></h2>
+    <p class="lede">Preferimos decírtelo acá y <em>no después de que nos escribas.</em></p>
+    <div class="split">
+      <div class="col-y">
+        <div class="col-h">Es para vos si</div>
+        <ul>
+          <li>Tenés <b>terreno propio</b></li>
+          <li>Vas a construir con un <b>crédito</b> en trámite o por pedir, o con fondos propios</li>
+          <li>Querés saber <b>qué te podemos construir</b> antes de pedir el crédito</li>
+          <li>Estás en <b>Entre Ríos</b></li>
+          <li>Querés <b>un solo responsable</b> del primer plano a la última llave</li>
+        </ul>
+      </div>
+      <div class="col-n">
+        <div class="col-h">No es para vos si</div>
+        <ul>
+          <li>Buscás que <b>te presten la plata</b>. El crédito lo da el banco: nosotros no financiamos ni gestionamos créditos</li>
+          <li><b>Todavía no tenés terreno</b> ni lo estás por comprar</li>
+        </ul>
+      </div>
+    </div>
+    <div class="note">
+      <p><strong>Es un servicio profesional con honorarios.</strong> El valor se define en la reunión, según el alcance y el tamaño del proyecto, y se puede pagar en partes a medida que avanza. Si estabas buscando algo sin costo, este no es el lugar.</p>
+    </div>
+    <p class="cta-row"><a class="pill pill-g" href="#form"><span class="dot"></span>Contanos tu situación</a></p>
+  </div>
+</section>
+
+<section class="hair">
+  <div class="wrap">
+    <div class="eyebrow" id="probEyebrow"></div>
+    <h2><span id="prob2a"></span> <em id="prob2b"></em></h2>
+    <p class="lede" id="probLede"></p>
+    <p class="pullquote" id="probQuote"></p>
+    <p class="dimp" id="probIntro"></p>
+    <div class="chips" id="probChips"></div>
+    <p style="margin-top:46px" id="probCierre"></p>
+    <p class="cta-row"><a class="pill pill-g" href="#form"><span class="dot"></span>Contanos tu situación</a></p>
+  </div>
+</section>
+
+<section class="hair">
+  <div class="wrap">
+    <div class="eyebrow">Paso a paso</div>
+    <h2>Primero el presupuesto. <em>Después el diseño.</em></h2>
+    <p class="lede">Es el orden inverso al que usa casi todo el mundo, y es la única forma de saber desde el día uno que <em>le vamos a poder dar continuidad y concretar juntos el proyecto y su construcción.</em></p>
+    <div class="steps">
+      <div class="row"><div class="n">01</div><h3>Nos contás tu situación</h3><p><b>Dejás tus datos</b> y lo que sepas de tu terreno y tu crédito, y coordinamos la primera reunión, en el estudio de Concordia o por videollamada si estás lejos.</p></div>
+      <div class="row"><div class="n">02</div><h3>Vemos tu terreno y tu presupuesto</h3><p><b>Qué superficie es viable</b> con tu presupuesto, con qué sistema constructivo y con qué terminaciones.</p></div>
+      <div class="row"><div class="n">03</div><h3>Anteproyecto en 2 semanas</h3><p>Superficie, distribución, terminaciones, costo estimado, etapas y cronograma. <b>En los planos, donde cambiar no cuesta nada.</b></p></div>
+      <div class="row"><div class="n">04</div><h3>Vas al banco</h3><p><b>Con un costo estimado concreto, no con una idea.</b> Consultás cuánto te prestan sabiendo qué estás pidiendo.</p></div>
+      <div class="row"><div class="n">05</div><h3>Tramitamos los planos</h3><p>Aprobados por el municipio y visados, como pide la entidad. <b>Incluido en los honorarios.</b></p></div>
+      <div class="row"><div class="n">06</div><h3>Se construye</h3><p><b>Casi todos los que proyectan con nosotros siguen con la obra.</b> La obra se contrata aparte y se define cuando el proyecto está.</p></div>
+    </div>
+    <p class="cta-row"><a class="pill pill-g" href="#form"><span class="dot"></span>Contanos tu situación</a></p>
+  </div>
+</section>
+
+<section class="hair">
+  <div class="wrap">
+    <div class="eyebrow">Qué te llevás</div>
+    <h2>Un proyecto que <em>se puede terminar.</em></h2>
+    <div class="grid2">
+      <div class="item"><b>Superficie viable</b><span>Cuántos metros podemos construir de verdad con tu presupuesto, con las terminaciones que querés.</span></div>
+      <div class="item"><b>Anteproyecto y distribución</b><span>La planta de tu casa, pensada para tu terreno y para cómo viven ustedes.</span></div>
+      <div class="item"><b>Criterio constructivo</b><span>Con qué sistema y con qué terminaciones, decidido antes y no sobre la marcha.</span></div>
+      <div class="item"><b>Costo estimado por etapas</b><span>Qué se hace ahora, qué después y cuánto cuesta cada tramo. Orientativo, no una promesa.</span></div>
+      <div class="item"><b>Cronograma</b><span>En qué orden pasan las cosas y qué tiene que estar hecho en cada desembolso.</span></div>
+      <div class="item"><b>Documentación técnica</b><span>Los planos aprobados y visados que la entidad te va a pedir.</span></div>
+    </div>
+    <div class="note g"><p id="garantia"></p></div>
+    <p class="cta-row"><a class="pill pill-g" href="#form"><span class="dot"></span>Contanos tu situación</a></p>
+  </div>
+</section>
+
+<section class="hair">
+  <div class="wrap">
+    <div class="eyebrow">Arquitectura que perdura</div>
+    <h2>Arquitecto <em>Eduardo Marcelo Chezzi</em></h2>
+    <p class="lede">Al frente del estudio, con base en Concordia y obras en toda Entre Ríos. Lleva tu proyecto y tu obra, <em>de la primera idea a la entrega de llaves.</em></p>
+    <div class="nums">
+      <div class="num"><b><i>+30</i></b><span>Años proyectando y construyendo</span></div>
+      <div class="num"><b><i>48</i></b><span>Obras públicas desde 2008</span></div>
+      <div class="num"><b><i>+70</i></b><span>Viviendas sociales</span></div>
+      <div class="num"><b><i>4</i></b><span>Organismos públicos</span></div>
+    </div>
+    <p style="margin-top:50px">Desde 2008 hicimos obra para la <em>Municipalidad de Concordia, el IAPV, CAFESG y el Poder Judicial de Entre Ríos.</em> Y hace más de 25 años que proyectamos y construimos casas particulares en Concordia, además de obra privada como la estación PUMA.</p>
+    <div class="gal">
+      <div class="wide"><img class="shot" loading="lazy" src="https://chezzi.com.ar/proyectos/casa-piedra-exterior.webp" alt="Casa de piedra, exterior">
+        <p class="cap">Casa de piedra · exterior</p></div>
+      <div><img class="shot" loading="lazy" src="https://chezzi.com.ar/proyectos/casa-piedra-estar.webp" alt="Casa de piedra, estar">
+        <p class="cap">Estar</p></div>
+      <div><img class="shot" loading="lazy" src="https://chezzi.com.ar/proyectos/casa-piedra-cocina.webp" alt="Casa de piedra, cocina">
+        <p class="cap">Cocina</p></div>
+      <div class="wide"><img class="shot" loading="lazy" src="https://chezzi.com.ar/proyectos/casa-galeria-exterior.webp" alt="Casa con galería, exterior">
+        <p class="cap">Casa con galería · exterior</p></div>
+    </div>
+    <!-- SLOT TESTIMONIOS · cuando estén grabados, van acá -->
+    <!-- oculto hasta que estén grabados (no mostrar el aviso al público):
+    <div class="ph"><p>[ SLOT · testimonios en obra, falta grabarlos ]</p></div> -->
+    <p class="cta-row"><a class="pill pill-g" href="#form"><span class="dot"></span>Contanos tu situación</a></p>
+  </div>
+</section>
+
+<section class="hair">
+  <div class="wrap">
+    <div class="eyebrow">Proyecto modelo</div>
+    <h2>Una casa de <em>86 m²,</em> pensada para tu familia</h2>
+    <p class="lede">Así proyectamos una casa de 86 m²: cada ambiente, cada material y cada terminación se deciden en los planos, <em>antes del primer ladrillo.</em> Así sabés desde el primer día qué casa vas a vivir. Lo que se diseña es lo que se construye.</p>
+    <div class="gal">
+      <div class="wide"><img class="shot" loading="lazy" src="https://chezzi.com.ar/proyecto-modelo/fachada-frente.webp" alt="Vivienda modelo de 86 m², fachada de frente">
+        <p class="cap">Fachada de frente</p></div>
+      <div><img class="shot" loading="lazy" src="https://chezzi.com.ar/proyecto-modelo/fachada-jardin.webp" alt="Vivienda modelo, fachada hacia el jardín">
+        <p class="cap">Hacia el jardín</p></div>
+      <div><img class="shot" loading="lazy" src="https://chezzi.com.ar/proyecto-modelo/volumen.webp" alt="Vivienda modelo, volumen">
+        <p class="cap">Volumen</p></div>
+      <div><img class="shot" loading="lazy" src="https://chezzi.com.ar/proyecto-modelo/living-comedor.webp" alt="Vivienda modelo, living comedor">
+        <p class="cap">Living comedor</p></div>
+      <div><img class="shot" loading="lazy" src="https://chezzi.com.ar/proyecto-modelo/cocina.webp" alt="Vivienda modelo, cocina integrada">
+        <p class="cap">Cocina integrada</p></div>
+    </div>
+
+    <div class="planta">
+      <div class="eyebrow">Distribución</div>
+      <h2>Una planta <em>pensada para vivir</em></h2>
+      <p class="lede">2 dormitorios, cocina integrada al estar-comedor, galería y cochera. Todo en una sola planta y abierta al jardín, porque una casa tiene que ser cómoda para el día a día y <em>para juntarse en familia.</em></p>
+      <p style="margin-top:38px"><img class="shot" loading="lazy" src="https://chezzi.com.ar/proyecto-modelo/planta.webp" alt="Planta baja del anteproyecto de la vivienda modelo"></p>
+      <p class="cap">Planta baja del anteproyecto · las medidas pueden variar según tu terreno y tus necesidades</p>
+    </div>
+
+    <p class="legal">Imágenes de render, ilustrativas del proyecto. El mobiliario, la decoración, el paisajismo y la pileta que se ven no forman parte del presupuesto.</p>
+    <p class="cta-row"><a class="pill pill-g" href="#form"><span class="dot"></span>Contanos tu situación</a></p>
+  </div>
+</section>
+
+<section class="hair">
+  <div class="wrap">
+    <div class="eyebrow">Preguntas</div>
+    <h2>Lo que todos preguntan <em>antes de escribir.</em></h2>
+    <div class="faq" id="faq">
+      <details><summary>¿Quién da el crédito?<span></span></summary><div class="a">El banco. La aprobación, cuánto te prestan y los desembolsos dependen de tu banco o entidad: nosotros no financiamos ni gestionamos créditos. Lo que hacemos es ver qué podemos construir juntos con ese presupuesto y preparar la documentación técnica que te va a pedir el banco.</div></details>
+      <details><summary>¿Cuánto salen los honorarios?<span></span></summary><div class="a">Se definen en la reunión, según el alcance y el tamaño del proyecto, y se pueden pagar en partes a medida que avanza. No es un número que se pueda tirar por mensaje sin ver tu terreno y tu situación.</div></details>
+      <details><summary>¿Y si el presupuesto no me alcanza para lo que quiero?<span></span></summary><div class="a">Se ajusta el proyecto, no la obra a mitad de camino. Se baja superficie, se cambian terminaciones o se divide en etapas. Esa conversación se tiene en los planos, antes de empezar.</div></details>
+      <details><summary>Todavía no averigüé el crédito, ¿puedo empezar igual?<span></span></summary><div class="a">Sí, si tenés el terreno. De hecho conviene: con el anteproyecto y el costo estimado vas al banco sabiendo qué estás pidiendo, en lugar de pedir un número al azar.</div></details>
+      <details><summary>¿En qué zonas trabajan?<span></span></summary><div class="a">En toda Entre Ríos. Si estás lejos de Concordia, la primera reunión se hace por videollamada.</div></details>
+      <details><summary>¿El anteproyecto me sirve para ir al banco?<span></span></summary><div class="a">Sí. En unas 2 semanas tenés superficie, distribución y costo estimado, que es lo que la entidad necesita para evaluar.</div></details>
+    </div>
+    <p class="cta-row"><a class="pill pill-g" href="#form"><span class="dot"></span>Contanos tu situación</a></p>
+  </div>
+</section>
+
+<section id="form" class="hair">
+  <div class="wrap">
+    <div class="eyebrow">Último paso</div>
+    <h2>Contanos tu situación en <em>3 preguntas.</em></h2>
+    <p class="lede">Contanos lo que sepas de tu terreno y tu crédito. <em>No hace falta tener medidas ni cifras:</em> con eso ya llegamos preparados a la reunión.</p>
+
+    <div class="fbox">
+      <div class="step on" id="s1">
+        <div class="stepno">Paso 1 de 3</div>
+        <div class="q">¿Tenés terreno?</div>
+        <div class="opts" id="opts1">
+          <button class="opt" data-v="Sí, es propio">Sí, es propio</button>
+          <button class="opt" data-v="Con boleto o en trámite">Con boleto o en trámite</button>
+          <button class="opt" data-v="Lo estoy por comprar">Lo estoy por comprar o ya lo tengo visto</button>
+          <button class="opt" data-v="No tengo terreno">No tengo terreno</button>
+        </div>
+        <p class="opt-note" id="sinTerreno" style="display:none">Para darte el crédito, el banco pide terreno propio. Si todavía no lo tenés, igual podés dejarnos tus datos y lo charlamos.</p>
+        <div id="medidaWrap" style="display:none">
+          <label>Medida aproximada del terreno, si la sabés (opcional)</label>
+          <input id="medida" placeholder="Ej. 10 x 25">
+        </div>
+        <p style="margin-top:28px"><button class="pill pill-g" id="n1"><span class="dot"></span>Siguiente</button></p>
+      </div>
+
+      <div class="step" id="s2">
+        <div class="stepno">Paso 2 de 3</div>
+        <div class="q">¿Con qué crédito vas a construir?</div>
+        <div class="opts" id="opts2">
+          <button class="opt" data-v="Ya lo tengo otorgado">Ya lo tengo otorgado</button>
+          <button class="opt" data-v="Lo estoy tramitando">Lo estoy tramitando</button>
+          <button class="opt" data-v="Lo voy a pedir">Lo voy a pedir</button>
+          <button class="opt" data-v="Todavía no averigüé">Todavía no averigüé</button>
+          <button class="opt" data-v="No voy con crédito">No voy con crédito, tengo fondos propios</button>
+        </div>
+        <div id="montoWrap" style="display:none">
+          <label>Presupuesto que te da el banco, si ya lo sabés (opcional)</label>
+          <input id="monto" placeholder="Ej. 60.000.000">
+        </div>
+        <p style="margin-top:28px"><button class="pill pill-g" id="n2"><span class="dot"></span>Siguiente</button></p>
+        <button class="back" data-go="1">← Volver</button>
+      </div>
+
+      <div class="step" id="s3">
+        <div class="stepno">Paso 3 de 3</div>
+        <div class="q">Tus datos</div>
+        <form id="lead-form">
+          <p style="display:none"><label>No completar<input id="hp"></label></p>
+          <label>Nombre y apellido</label>
+          <input id="nombre" required placeholder="Ej. María López">
+          <label>WhatsApp</label>
+          <input id="whatsapp" required placeholder="Ej. 345 4123456">
+          <label>Localidad</label>
+          <input id="localidad" placeholder="Ej. Concordia">
+          <label>¿Algo que quieras contarnos? (opcional)</label>
+          <textarea id="comentario" rows="3" placeholder="Cuántos dormitorios necesitás, en qué etapa estás, qué te gustaría…"></textarea>
+          <p style="margin:30px 0 24px;font-size:15.5px;color:var(--mid)">Al enviar quedan tus datos con nosotros. Después se abre WhatsApp con el mensaje ya escrito, por si querés mandarlo en el momento.</p>
+          <button type="submit" class="pill pill-g" id="submitBtn"><span class="dot"></span>Enviar mis datos</button>
+          <p class="err" id="err">Falta el nombre o el WhatsApp.</p>
+        </form>
+        <button class="back" data-go="2">← Volver</button>
+      </div>
+
+      <div class="step" id="s4">
+        <div class="stepno">Listo</div>
+        <p class="okmsg">Recibimos tus datos. <i>Te escribimos para coordinar la reunión.</i></p>
+        <p style="margin-top:24px">Si querés adelantarte, acá se abre WhatsApp con tu mensaje ya armado.</p>
+        <p style="margin-top:32px"><a class="pill" id="wa" href="#" target="_blank" rel="noopener"><span class="dot"></span>Abrir WhatsApp</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">
+  <div class="foot-grid">
+    <div>
+      <a class="logo" href="https://chezzi.com.ar/" data-home aria-label="Ir al sitio principal de Chezzi">
+        <img class="mark" src="https://chezzi.com.ar/logo-emblema-sm.webp" alt="" loading="lazy">
+        <div><span class="logo-t">CHEZZI</span><span class="logo-s">ARQUITECTURA Y CONSTRUCCIONES</span></div>
+      </a>
+      <p class="foot-big">Primero el plan. <em>Después el ladrillo.</em></p>
+    </div>
+    <div>
+      <p class="foot-h">Estudio</p>
+      <span class="l">Arq. Eduardo Marcelo Chezzi</span>
+      <span class="l">La Rioja 630, Concordia, Entre Ríos</span>
+      <a href="mailto:estudio@chezzi.com.ar">estudio@chezzi.com.ar</a>
+    </div>
+    <div>
+      <p class="foot-h">Sitio principal</p>
+      <a href="https://chezzi.com.ar/" data-home>Ver la web completa →</a>
+      <a href="https://chezzi.com.ar/#privacidad">Política de privacidad</a>
+    </div>
+  </div>
+  <p class="foot-line">Chezzi Construcciones · La Rioja 630, Concordia, Entre Ríos</p>
+  <p class="foot-line">No financiamos ni otorgamos créditos: el crédito lo da el banco. La aprobación y cuánto te prestan dependen de cada entidad. Los costos que se informan son estimados y orientativos.</p>
+  <div class="foot-credits">
+    <p><span>Diseño digital de la marca</span><span class="c">lorenzochezzi.com.ar</span><span class="c">@lolochezzi</span></p>
+    <p><span>Dirección de performance</span><span class="c">@1985estudio</span></p>
+  </div>
+</div></footer>
+
+<div class="sheet" id="sheet" aria-hidden="true">
+  <div class="sheet-bg" data-cerrar></div>
+  <div class="sheet-panel" id="sheetPanel" role="dialog" aria-modal="true" aria-label="Contanos tu situación">
+    <button class="sheet-x" type="button" data-cerrar aria-label="Cerrar">×</button>
+  </div>
+</div>
+
+<div class="sticky" id="sticky"><div class="wrap">
+  <p id="stickyTxt"></p>
+  <a class="pill pill-g" href="#form"><span class="dot"></span>Contanos tu situación</a>
+</div></div>
+
+<script>
+/* ============================================================
+   CONFIG — mismos destinos que la página actual de /creditos
+   ============================================================ */
+var WA_NUMBER = '5493454956512';
+var SHEET_URL = 'https://script.google.com/macros/s/AKfycbyHmSiaS_DQOE03Qr62mNMZMiYJ5FPdQmeDZ_iB3B5GonzB53czadLJohP20IEnb6dYOA/exec';
+var PIXEL_ID  = '1567336805146067';
+/* Esta campaña habla de crédito en todos los anuncios, así que el evento Lead
+   se reserva para terreno + crédito. Los de fondos propios NO disparan Lead
+   (no se le pide a Meta un perfil que los anuncios no están llamando), pero
+   quedan en la planilla marcados aparte para que no se lean como descarte.
+   Son la semilla de la campaña de A3, con creativo propio. */
+var FONDOS_PROPIOS_CALIFICA = false;
+
+/* ============================================================
+   CONTENIDO POR DOLOR — ?d=d2 (default) · d3 · d4
+   Cada bloque espeja el hook del anuncio que trae a la persona.
+   ============================================================ */
+var C = {
+ d2:{
+  h1a:'El banco te dice cuánto te presta.', h1b:'Nosotros, qué te podemos construir.',
+  lede:'Si tenés terreno y vas a pedir un crédito, esa es la pregunta que hay que responder antes de firmar nada. <em>Antes del crédito, vemos qué podemos construir juntos.</em>',
+  eyebrow:'Lo que nadie te responde',
+  h2a:'Tenés el terreno y ganas de tener tu casa.',
+  h2b:'Antes del crédito, ¿qué podemos construir juntos?',
+  pLede:'El crédito te lo da el banco. Lo que nadie te dice es qué te podemos construir con él. Entre la casa que soñás y la que podés construir hay una cuenta que conviene hacer antes de empezar: <em>con los planos y un presupuesto claro, sabés desde el primer día qué casa vas a tener.</em>',
+  quote:'El banco aprueba un número. Nadie te dice <em>qué casa es ese número.</em>',
+  intro:'Y mientras tanto hay cinco cosas que no sabés.',
+  chips:['Cuántos metros te alcanzan de verdad','Si son dos o tres dormitorios','Qué terminaciones podés pagar','En qué etapas se libera la plata','Qué tiene que estar hecho en cada una'],
+  cierre:'Esa respuesta es nuestro trabajo: con el crédito que te otorgue tu banco <em>vemos qué podemos construir juntos,</em> con planos, etapas y un presupuesto preliminar. Y después la construimos con vos.',
+  garantia:'<strong>Si el proyecto no se ajusta a tu presupuesto, lo reestructuramos.</strong> Preferimos cambiarlo en los planos, que no cuesta nada, y no en obra, que es carísimo.',
+  sticky:'¿Tenés terreno y vas a pedir un crédito?'
+ },
+ d3:{
+  h1a:'La obra más cara', h1b:'es la que queda a medio hacer.',
+  lede:'No es mala suerte: es falta de plan. Proyectamos tu casa con el presupuesto real antes del primer ladrillo, por etapas si hace falta, y <em>dirigimos la obra hasta el final.</em>',
+  eyebrow:'Lo que pasa de verdad',
+  h2a:'Ninguna obra arranca pensando en',
+  h2b:'quedar por la mitad.',
+  pLede:'Arrancan bien. Con el terreno, el crédito aprobado y los planos listos. El problema aparece después, y casi siempre por lo mismo: <em>se proyectó más casa de la que el crédito bancaba,</em> o nadie calculó las terminaciones.',
+  quote:'Cuando la plata empieza a faltar no se para la obra: <em>se recorta.</em>',
+  intro:'Y los recortes no se eligen, se sufren. Siempre son los mismos.',
+  chips:['Se saca un baño','Se cambian las aberturas por otras más baratas','Se posterga el revoque','La galería queda para después','Se habita sin terminar'],
+  cierre:'Mientras tanto la cuota ya está corriendo. Por eso <em>la obra a medio hacer termina siendo la más cara de todas:</em> pagás veinte años una casa en la que todavía no se puede vivir del todo.',
+  garantia:'<strong>Proyectamos para que se termine.</strong> Si hace falta, por etapas: se termina completo lo que vas a habitar y queda previsto lo que sigue. Nadie se muda a una obra a medio hacer.',
+  sticky:'¿Vas a construir y querés terminarla?'
+ },
+ d4:{
+  h1a:'El plano dice una cosa.', h1b:'La obra, otra.',
+  lede:'Cuando el proyecto es de uno y la obra de otro, quedás vos en el medio. Acá proyectamos, dirigimos y construimos: <em>un solo responsable de principio a fin.</em>',
+  eyebrow:'Quién responde',
+  h2a:'Cada diferencia entre el plano y la obra',
+  h2b:'la terminás pagando vos.',
+  pLede:'Es la historia que escuchaste mil veces. El arquitecto dibuja y se va. El constructor hace lo que puede con lo que entendió. Y cuando algo no coincide, <em>nadie se hace cargo.</em>',
+  quote:'Si el que proyecta no es el que construye, <em>¿de quién es el problema?</em>',
+  intro:'Siempre tuyo. Y se nota semana a semana.',
+  chips:['Un detalle que no estaba en el plano','Un material cambiado sin avisar','Una medida que no cierra en el lugar','Semanas discutiendo quién tenía razón','Y la obra parada mientras tanto'],
+  cierre:'Por eso en Chezzi <em>el proyecto, la dirección y la obra son de la misma mano.</em> Si algo no sale como el plano, hay una sola persona a la que preguntarle.',
+  garantia:'<strong>Un solo responsable del primer plano a la última llave.</strong> Y si el proyecto no se ajusta a tu presupuesto, lo reestructuramos antes de empezar.',
+  sticky:'¿Tenés terreno y no querés pelear la obra?'
+ }
+};
+
+var qs=new URLSearchParams(location.search);
+var DOLOR=(qs.get('d')||'d2').toLowerCase();
+if(!C[DOLOR]){DOLOR='d2'}
+var c=C[DOLOR];
+
+function set(id,html){var e=document.getElementById(id);if(e)e.innerHTML=html}
+set('h1a',c.h1a); set('h1b',c.h1b); set('heroLede',c.lede);
+set('probEyebrow',c.eyebrow); set('prob2a',c.h2a); set('prob2b',c.h2b);
+set('probLede',c.pLede); set('probQuote',c.quote); set('probIntro',c.intro);
+set('probChips',c.chips.map(function(t){return '<span>'+t+'</span>'}).join(''));
+set('probCierre',c.cierre); set('garantia',c.garantia); set('stickyTxt',c.sticky);
+if(DOLOR!=='d2')document.title='Chezzi · '+c.h1a+' '+c.h1b;
+
+/* ===== Píxel — dataset CHEZZI PIXEL CRÉDITOS =====
+   Mismos nombres de evento que la página actual.
+   Si esta página se sirve donde ya está el pixel instalado, borrar este bloque. */
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}
+(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init',PIXEL_ID);fbq('track','PageView');
+
+/* ===== Atribución de primer contacto ===== */
+var ATTR={first_landing:'',first_referrer:''};
+try{
+  ATTR.first_landing=localStorage.getItem('chz_first_landing')||'';
+  ATTR.first_referrer=localStorage.getItem('chz_first_referrer')||'';
+  if(!ATTR.first_landing){
+    ATTR.first_landing=location.pathname+location.search;
+    ATTR.first_referrer=document.referrer||'directo';
+    localStorage.setItem('chz_first_landing',ATTR.first_landing);
+    localStorage.setItem('chz_first_referrer',ATTR.first_referrer);
+  }
+}catch(e){}
+
+/* ===== Formulario ===== */
+var datos={terreno:'',credito:''}, abierto=false;
+
+function go(n){
+  if(!abierto){fbq('trackCustom','Formulario_abierto');fbq('trackCustom','Formulario_inicio');abierto=true}
+  if(n>1&&n<4){fbq('trackCustom','Formulario_paso',{paso:n-1,dolor:DOLOR})}
+  for(var i=1;i<=4;i++){var e=document.getElementById('s'+i);if(e)e.className='step'+(i===n?' on':'')}
+  if(ventanaAbierta()){document.getElementById('sheetPanel').scrollTop=0}
+  else{document.getElementById('form').scrollIntoView({behavior:'smooth',block:'start'})}
+}
+document.querySelectorAll('.back').forEach(function(b){b.onclick=function(){go(+b.dataset.go)}});
+
+function elegir(cont,campo,mostrar,cond){
+  document.querySelectorAll('#'+cont+' .opt').forEach(function(b){
+    b.onclick=function(){
+      document.querySelectorAll('#'+cont+' .opt').forEach(function(x){x.classList.remove('sel')});
+      b.classList.add('sel'); datos[campo]=b.dataset.v;
+      document.getElementById(mostrar).style.display=cond(b.dataset.v)?'block':'none';
+      if(!abierto){fbq('trackCustom','Formulario_abierto');fbq('trackCustom','Formulario_inicio');abierto=true}
+    }
+  });
+}
+elegir('opts1','terreno','medidaWrap',function(v){return v!=='No tengo terreno'});
+document.querySelectorAll('#opts1 .opt').forEach(function(b){b.addEventListener('click',function(){
+  document.getElementById('sinTerreno').style.display=b.dataset.v==='No tengo terreno'?'block':'none';
+})});
+elegir('opts2','credito','montoWrap',function(v){return v!=='No voy con crédito'&&v!=='Todavía no averigüé'});
+
+document.getElementById('n1').onclick=function(){ if(!datos.terreno){return} go(2) };
+document.getElementById('n2').onclick=function(){ if(!datos.credito){return} go(3) };
+
+document.getElementById('lead-form').onsubmit=function(ev){
+  ev.preventDefault();
+  if(document.getElementById('hp').value){return false}
+  var g=function(id){return (document.getElementById(id).value||'').trim()};
+  var nombre=g('nombre'), whatsapp=g('whatsapp');
+  if(!nombre||!whatsapp){document.getElementById('err').style.display='block';return false}
+
+  var medida=g('medida'), monto=g('monto'), comentarios=g('comentario');
+  var terreno=datos.terreno+(medida?' · '+medida:'');
+  var financiacion=datos.credito+(monto?' · presupuesto: '+monto:'');
+
+  var tieneTerreno=(datos.terreno!=='No tengo terreno');
+  var vaConCredito=(datos.credito!=='No voy con crédito');
+  var calificado=tieneTerreno&&(vaConCredito||FONDOS_PROPIOS_CALIFICA);
+
+  var eventId='lead_'+Date.now()+'_'+Math.random().toString(36).slice(2,8);
+
+  var params={content_name:'landing_credito',dolor:DOLOR,terreno:datos.terreno,credito:datos.credito};
+  if(calificado){fbq('track','Lead',params,{eventID:eventId})}
+  else{fbq('trackCustom','Lead_no_calificado',params,{eventID:eventId})}
+
+  var msg='Hola Chezzi, soy '+nombre+'. Tengo terreno: '+terreno+'. Crédito: '+financiacion+
+          '. Quiero saber qué me pueden construir.'+(comentarios?' '+comentarios:'');
+  document.getElementById('wa').href='https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(msg);
+
+  var sheet={
+    fecha:new Date().toISOString(),
+    formulario:'creditos-'+DOLOR,
+    event_id:eventId,
+    nombre:nombre, whatsapp:whatsapp, localidad:g('localidad'),
+    terreno:terreno, financiacion:financiacion,
+    comentarios:(calificado?'[calificado] ':(tieneTerreno&&!vaConCredito?'[fondos propios] ':'[no calificado] '))+comentarios,
+    utm_source:qs.get('utm_source')||'', utm_medium:qs.get('utm_medium')||'',
+    utm_campaign:qs.get('utm_campaign')||'', utm_content:qs.get('utm_content')||'',
+    utm_term:qs.get('utm_term')||'', fbclid:qs.get('fbclid')||'',
+    ad_id:qs.get('ad_id')||'', adset_id:qs.get('adset_id')||'', campaign_id:qs.get('campaign_id')||'',
+    first_landing:ATTR.first_landing, first_referrer:ATTR.first_referrer,
+    pagina:location.href,
+    dispositivo:/Mobi|Android|iPhone/i.test(navigator.userAgent)?'mobile':'desktop',
+    user_agent:navigator.userAgent.slice(0,200)
+  };
+
+  var btn=document.getElementById('submitBtn');
+  btn.disabled=true; btn.innerHTML='<span class="dot"></span>Guardando…';
+
+  var guardar=fetch(SHEET_URL,{method:'POST',mode:'no-cors',keepalive:true,
+    headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(sheet)}).catch(function(){});
+  var corte=new Promise(function(r){setTimeout(r,1500)});
+  Promise.race([guardar,corte]).then(function(){go(4)});
+  return false;
+};
+
+window.addEventListener('scroll',function(){
+  /* el botón fijo lleva al formulario: se esconde mientras el formulario está en pantalla */
+  var f=document.getElementById('form').getBoundingClientRect();
+  var enForm=f.top<window.innerHeight*.85 && f.bottom>0;
+  document.getElementById('sticky').classList.toggle('on',window.scrollY>window.innerHeight*.75 && !enForm);
+});
+
+/* Si una imagen no carga (por ejemplo al previsualizar el archivo fuera del
+   sitio), no deja el ícono de imagen rota: el logo se oculta y cada render
+   queda como un bloque del mismo tamaño con su descripción. */
+/* Los links a la web principal llevan los datos del anuncio (utm, fbclid) */
+document.querySelectorAll('a[data-home]').forEach(function(a){a.href='https://chezzi.com.ar/'+location.search});
+
+document.querySelectorAll('img.mark').forEach(function(i){
+  i.addEventListener('error',function(){i.style.display='none'});
+});
+document.querySelectorAll('img.shot').forEach(function(i){
+  i.addEventListener('error',function(){
+    var d=document.createElement('div');
+    d.className='ph-img';
+    d.textContent=i.alt||'imagen';
+    i.replaceWith(d);
+  });
+});
+/* ===== Aparición suave al bajar (igual que la home) =====
+   Solo se ocultan las partes que arrancan fuera de pantalla. */
+addEventListener('load',function(){
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var vh=innerHeight;
+  var els=[].slice.call(document.querySelectorAll('section > .wrap > *')).filter(function(el){
+    var r=el.getBoundingClientRect();return r.height>0&&r.top>vh*.9;
+  });
+  var io=new IntersectionObserver(function(entries){
+    var n=0;
+    entries.forEach(function(e){
+      if(!e.isIntersecting)return;
+      var el=e.target;io.unobserve(el);
+      el.style.transitionDelay=Math.min(n++,3)*90+'ms';
+      el.classList.add('rv-in');
+      setTimeout(function(){el.classList.remove('rv','rv-in');el.style.transitionDelay=''},1300);
+    });
+  },{rootMargin:'0px 0px -8% 0px'});
+  els.forEach(function(el){el.classList.add('rv');io.observe(el)});
+});
+/* ===== Ventana del formulario =====
+   Es el mismo formulario de la sección #form: se mueve a la ventana al abrirla
+   y vuelve a su lugar al cerrarla. Mismos campos, mismo envío a la planilla,
+   mismos eventos del píxel. */
+var FBOX=document.querySelector('#form .fbox');
+var MARCA=document.createComment('lugar del formulario');
+FBOX.parentNode.insertBefore(MARCA,FBOX);
+function ventanaAbierta(){return document.getElementById('sheet').classList.contains('on')}
+function abrirVentana(){
+  var s=document.getElementById('sheet'), pnl=document.getElementById('sheetPanel');
+  pnl.appendChild(FBOX);
+  s.classList.add('on'); s.setAttribute('aria-hidden','false');
+  document.body.classList.add('lock');
+  requestAnimationFrame(function(){requestAnimationFrame(function(){s.classList.add('show')})});
+  pnl.scrollTop=0;
+}
+function cerrarVentana(){
+  var s=document.getElementById('sheet');
+  s.classList.remove('show'); s.setAttribute('aria-hidden','true');
+  document.body.classList.remove('lock');
+  setTimeout(function(){s.classList.remove('on'); MARCA.parentNode.insertBefore(FBOX,MARCA.nextSibling)},300);
+}
+document.querySelectorAll('a[href="#form"]').forEach(function(a){
+  a.addEventListener('click',function(e){e.preventDefault();abrirVentana()});
+});
+document.querySelectorAll('[data-cerrar]').forEach(function(b){b.addEventListener('click',cerrarVentana)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&ventanaAbierta())cerrarVentana()});
+
+(function(){
+  var t=new Image();
+  t.onerror=function(){document.querySelector('.hero-bg').classList.add('sinfoto')};
+  t.src=matchMedia('(max-width: 900px)').matches?'/hero-modelo-m.webp':'https://chezzi.com.ar/hero-modelo.webp';
+})();
+</script>
+</body>
+</html>
